@@ -70,4 +70,4 @@ docker run \
     -v "${GRASPGEN_CODE_DIR}:/code" \
     -v "${MODELS_DIR}:/models" \
     graspgen:latest \
-    /bin/bash -c "cd /code && pip install -q -e . && pip install -q pyzmq msgpack msgpack-numpy && python tools/graspgen_server.py --gripper_config ${GRIPPER_CONFIG} --port ${PORT}"
+    /bin/bash -c "cd /code && pip install -q -e . && pip install -q pyzmq msgpack msgpack-numpy && python client-server/graspgen_server.py --gripper_config ${GRIPPER_CONFIG} --port ${PORT}"
