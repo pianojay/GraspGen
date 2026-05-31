@@ -1,11 +1,13 @@
 # Minimal runtime for this fork's intended path:
 # ZMQ server/client + pointnet-based inference + viser visualization.
 #
+# This file intentionally relies on the container's existing torch/torchvision
+# installation. In ros2-ai-planner we use the NGC PyTorch 23.07 image so the
+# CUDA 12.1 stack comes from the base image rather than pip wheels.
+#
 # Install pointnet2_ops separately after these packages:
 #   cd pointnet2_ops && pip install --no-build-isolation .
 
-torch==2.1.0
-torchvision==0.16.0
 numpy==1.26.4
 omegaconf
 PyYAML
