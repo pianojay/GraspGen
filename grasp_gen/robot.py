@@ -24,8 +24,6 @@ import trimesh
 import trimesh.transformations as tra
 import yaml
 
-from grasp_gen.dataset.eval_utils import load_urdf_scene
-
 
 @dataclass
 class GripperInfo:

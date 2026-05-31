@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 # Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
 #
 # NVIDIA CORPORATION and its licensors retain all intellectual property
@@ -12,12 +14,8 @@ from typing import Tuple, Dict
 
 import numpy as np
 import torch
-import trimesh
-import trimesh.transformations as tra
-from tqdm import tqdm
 
 from grasp_gen.utils.logging_config import get_logger
-from grasp_gen.dataset.renderer import depth2points
 
 logger = get_logger(__name__)
 
@@ -183,6 +181,8 @@ def depth_and_segmentation_to_point_clouds(
             f"Multiple objects detected in segmentation mask: {non_background_ids}. Please ensure only one object is present."
         )
 
+    from grasp_gen.dataset.renderer import depth2points
+
     # Convert depth image to point cloud
     pts_data = depth2points(
         depth=depth_image,
@@ -237,7 +237,7 @@ def depth_and_segmentation_to_point_clouds(
 def filter_colliding_grasps(
     scene_pc: np.ndarray,
     grasp_poses: np.ndarray,
-    gripper_collision_mesh: trimesh.Trimesh,
+    gripper_collision_mesh,
     collision_threshold: float = 0.002,
     num_collision_samples: int = 2000,
 ) -> np.ndarray:
@@ -254,6 +254,10 @@ def filter_colliding_grasps(
     Returns:
         collision_mask: K-length boolean array, True if grasp is collision-free
     """
+    import trimesh
+    import trimesh.transformations as tra
+    from tqdm import tqdm
+
     # Sample points from gripper collision mesh surface
     gripper_surface_points, _ = trimesh.sample.sample_surface(
         gripper_collision_mesh, num_collision_samples

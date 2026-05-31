@@ -1,0 +1,18 @@
+# Minimal runtime for this fork's intended path:
+# ZMQ server/client + pointnet-based inference + viser visualization.
+#
+# Install pointnet2_ops separately after these packages:
+#   cd pointnet2_ops && pip install --no-build-isolation .
+
+torch==2.1.0
+numpy==1.26.4
+omegaconf
+PyYAML
+scipy
+trimesh==4.5.3
+diffusers==0.11.1
+viser
+pyzmq
+msgpack
+msgpack-numpy
+setuptools>=45,<78
