@@ -5,12 +5,15 @@
 #   cd pointnet2_ops && pip install --no-build-isolation .
 
 torch==2.1.0
+torchvision==0.16.0
 numpy==1.26.4
 omegaconf
 PyYAML
 scipy
 trimesh==4.5.3
 diffusers==0.11.1
+huggingface-hub==0.25.2
+tqdm
 viser
 pyzmq
 msgpack
