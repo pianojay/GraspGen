@@ -1,3 +1,34 @@
+# GraspGen fork for the CS477 IIR Picking Challenge
+
+This is **Jaeuk Kim's development fork** of [NVlabs/GraspGen](https://github.com/NVlabs/GraspGen), adapted for the **Spring 2026 KAIST CS477 Introduction to Intelligent Robotics** manipulation challenge.
+
+The course challenge asks a simulated robot to pick specified objects from a table and place them in designated storage locations. It combines perception, grasp generation, motion planning, and task execution through ROS 2 and Gazebo, with the student software packaged in Docker. This fork concerns the grasp-inference component of that larger system; it is not the complete course submission or an independently authored grasp-generation model.
+
+## This fork
+
+The default branch is **`jaeuk`**, which contains the challenge adaptations. [`main`](https://github.com/pianojay/GraspGen/tree/main) is retained as the upstream-oriented reference branch. The inherited GraspGen documentation follows below; its paper, model, dataset, and upstream feature claims belong to the original authors.
+
+The changes on `jaeuk` include:
+
+- **Client-side grasp ranking and inspection:** approach-direction alignment and horizontal-grasp ranking, a visualization limit, and point-cloud color handling in [`client-server/graspgen_client.py`](client-server/graspgen_client.py).
+- **Inference integration:** batch-input handling and dependency/import adaptations around the serving and PointNet inference path. These build on the existing upstream ZeroMQ client/server interface.
+- **Container and dependency adjustments:** changes to the server Docker files and [`requirements.zmq_pointnet_viser.txt`](requirements.zmq_pointnet_viser.txt), which records a smaller serving/visualization dependency set relying on the container's existing PyTorch/CUDA installation.
+
+These are retained development changes, not a benchmark of improved grasp success or proof of complete pick-and-place integration. No GPU inference, container build, or competition replay was performed for this documentation update.
+
+## Where to start
+
+1. Read the [client/server guide](client-server/README.md) for the inherited protocol and launch options, then inspect the fork's client flags for ranking and visualization behavior.
+2. Read the [minimal dependency notes](requirements.zmq_pointnet_viser.txt) and [server launcher](docker/run_server.sh) before choosing an environment. The local fork includes CUDA 12.1-oriented container adaptations; the course's later submission guide describes a CUDA 12.8 environment. Treat these as distinct recorded environments, not a claim of final submission compatibility.
+3. Use the [upstream project](https://github.com/NVlabs/GraspGen) for the original model, weights, paper, and general setup. The [course challenge repository](https://github.com/pidipidi/CS477_IIR_2026S) supplies the separate simulation/task framework.
+
+The course challenge brief and Docker submission guide informed the context above. Existing upstream licenses, asset terms, credits, and citations are retained below and in their original files.
+
+---
+
+## Original GraspGen documentation
+
+
 <!-- <img src="fig/cover.png" width="1000" height="250" title="readme1">  -->
 
 <div align="center">
